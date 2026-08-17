@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-bg text-ink antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .card       { @apply bg-card border border-border rounded-2xl; }
+  .btn-primary {
+    @apply bg-accent hover:bg-accent/90 text-white text-sm font-medium
+           px-4 py-2 rounded-xl transition-all flex items-center gap-1.5
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply bg-white/5 hover:bg-white/10 text-muted hover:text-ink text-sm
+           font-medium px-3 py-2 rounded-xl transition-all flex items-center gap-1.5;
+  }
+  .input {
+    @apply bg-white/5 border border-border rounded-xl px-3 py-2.5 text-sm text-ink
+           placeholder:text-muted focus:outline-none focus:border-accent/50 transition-colors;
+  }
+  .shimmer   { @apply bg-white/[0.06] animate-pulse rounded; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-stagger > * {
+  animation: stagger-in 0.25s ease both;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.animate-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.animate-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.animate-stagger > *:nth-child(5) { animation-delay: 200ms; }
